@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripasso Integrali - Classe 5° IT</title>
+
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f0f4f3;
+            --card-bg: #ffffff;
+            --primary: #5b8a72;
+            --primary-light: #e8f0ec;
+            --primary-dark: #3d6b54;
+            --secondary: #7ba7c2;
+            --secondary-light: #e4eff6;
+            --accent: #c2956b;
+            --accent-light: #f5ece3;
+            --text: #2c3e3a;
+            --text-light: #5a7069;
+            --border: #d0ddd7;
+            --success: #6aaa7d;
+            --success-light: #e6f5eb;
+            --warning: #d4a44a;
+            --warning-light: #fdf5e6;
+            --danger: #c27a7a;
+            --danger-light: #fae8e8;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .main-header::before {
+            content: '∫';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.08;
+            top: -2rem;
+            right: 2rem;
+            font-style: italic;
+        }
+        .main-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            position: relative;
+        }
+        .main-header p {
+            font-size: 1.1rem;
+            opacity: 0.92;
+            position: relative;
+        }
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            position: relative;
+        }
+
+        /* ===== NAVIGATION TABS ===== */
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 1rem;
+            background: white;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            justify-content: center;
+        }
+        .tab-btn {
+            padding: 0.55rem 1.1rem;
+            border: 2px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(91,138,114,0.3);
+        }
+
+        /* ===== TAB CONTENT ===== */
+        .tab-content { display: none; padding: 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .tab-content.active { display: block; }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        .card.secondary { border-left-color: var(--secondary); }
+        .card.accent { border-left-color: var(--accent); }
+        .card.success { border-left-color: var(--success); }
+        .card.warning { border-left-color: var(--warning); }
+
+        .card h2 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin: 1.2rem 0 0.6rem;
+        }
+        .card h4 {
+            font-size: 1rem;
+            color: var(--text);
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+        }
+
+        /* ===== FORMULA BOX ===== */
+        .formula-box {
+            background: var(--primary-light);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.3rem;
+            margin: 0.8rem 0;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .formula-box.blue {
+            background: var(--secondary-light);
+            border-color: #b8d4e8;
+        }
+        .formula-box.orange {
+            background: var(--accent-light);
+            border-color: #e0ccb5;
+        }
+        .formula-box.green {
+            background: var(--success-light);
+            border-color: #b5dac2;
+        }
+
+        /* ===== TABLE ===== */
+        .formula-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 1rem 0;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+        }
+        .formula-table th {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .formula-table td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .formula-table tr:nth-child(even) td { background: #f8fbf9; }
+        .formula-table tr:last-child td { border-bottom: none; }
+        .formula-table tr:hover td { background: var(--primary-light); }
+
+        /* ===== DEFINITION / THEOREM / NOTE BOXES ===== */
+        .def-box, .thm-box, .note-box, .example-box, .warning-box {
+            border-radius: var(--radius-sm);
+            padding: 1.1rem 1.3rem;
+            margin: 1rem 0;
+        }
+        .def-box {
+            background: var(--secondary-light);
+            border-left: 4px solid var(--secondary);
+        }
+        .thm-box {
+            background: var(--success-light);
+            border-left: 4px solid var(--success);
+        }
+        .note-box {
+            background: #f5f0e8;
+            border-left: 4px solid var(--accent);
+        }
+        .example-box {
+            background: #f0f0f8;
+            border-left: 4px solid #8888bb;
+        }
+        .warning-box {
+            background: var(--warning-light);
+            border-left: 4px solid var(--warning);
+        }
+        .error-box {
+            background: var(--danger-light);
+            border-left: 4px solid var(--danger);
+            border-radius: var(--radius-sm);
+            padding: 1.1rem 1.3rem;
+            margin: 1rem 0;
+        }
+        .box-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ===== STEP-BY-STEP ===== */
+        .steps { counter-reset: step-counter; }
+        .step {
+            position: relative;
+            padding: 1rem 1rem 1rem 3.5rem;
+            margin: 0.5rem 0;
+            background: #fafcfb;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            counter-increment: step-counter;
+        }
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0.8rem;
+            top: 1rem;
+            width: 2rem;
+            height: 2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .step-label {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ===== INTERACTIVE EXERCISE ===== */
+        .exercise-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+        }
+        .exercise-container h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+        }
+        .exercise-text {
+            font-size: 1.05rem;
+            padding: 0.8rem;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+        .hint-btn, .step-reveal-btn, .solution-btn, .next-step-btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0.3rem;
+        }
+        .hint-btn {
+            background: var(--accent-light);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .hint-btn:hover { background: var(--accent); color: white; }
+        .step-reveal-btn, .next-step-btn {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary);
+        }
+        .step-reveal-btn:hover, .next-step-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .solution-btn {
+            background: var(--secondary-light);
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+        }
+        .solution-btn:hover { background: var(--secondary); color: white; }
+
+        .hidden-content {
+            display: none;
+            margin-top: 0.8rem;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            animation: fadeIn 0.4s ease;
+        }
+        .hidden-content.revealed { display: block; }
+        .hint-content { background: var(--accent-light); }
+        .step-content { background: #f0f8f3; border: 1px solid #c5e0cf; }
+        .solution-content { background: var(--secondary-light); border: 1px solid #b8d4e8; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== FLASHCARD ===== */
+        .flashcard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .flashcard {
+            perspective: 1000px;
+            height: 220px;
+            cursor: pointer;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--primary-light), #dce8e2);
+            border: 2px solid var(--primary);
+        }
+        .flashcard-back {
+            background: linear-gradient(135deg, var(--secondary-light), #d5e5f0);
+            border: 2px solid var(--secondary);
+            transform: rotateY(180deg);
+        }
+        .flashcard-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .flashcard-text { font-size: 1rem; line-height: 1.5; }
+        .flashcard-hint {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: auto;
+        }
+
+        /* ===== SCHEMA RIASSUNTIVO ===== */
+        .schema-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.2rem;
+        }
+        .schema-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+        .schema-card.blue { border-top-color: var(--secondary); }
+        .schema-card.orange { border-top-color: var(--accent); }
+        .schema-card.green { border-top-color: var(--success); }
+        .schema-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== UTILITIES ===== */
+        ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.3rem 0; }
+        strong { color: var(--primary-dark); }
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .sep { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main-header h1 { font-size: 1.5rem; }
+            .tab-btn { font-size: 0.72rem; padding: 0.45rem 0.8rem; }
+            .tab-content { padding: 1rem; }
+            .card { padding: 1.2rem; }
+            .flashcard-grid { grid-template-columns: 1fr; }
+            .schema-container { grid-template-columns: 1fr; }
+            .formula-table { font-size: 0.82rem; }
+            .formula-table td, .formula-table th { padding: 0.5rem 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================ HEADER ================================ -->
+<header class="main-header">
+    <h1>📐 Ripasso Integrali</h1>
+    <p>Integrale Indefinito · Integrale Definito · Aree · Volumi · Valore Medio</p>
+    <span class="header-badge">Classe 5° — Istituto Tecnico — ~3 ore</span>
+</header>
+
+<!-- ================================ NAVIGATION ================================ -->
+<nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" onclick="showTab('teoria-indef')">📘 Teoria Indefinito</button>
+    <button class="tab-btn" onclick="showTab('teoria-def')">📗 Teoria Definito</button>
+    <button class="tab-btn" onclick="showTab('schemi')">📋 Schemi Riassuntivi</button>
+    <button class="tab-btn" onclick="showTab('esercizi-guidati')">🔍 Esercizi Guidati</button>
+    <button class="tab-btn" onclick="showTab('esercizi-completi')">✏️ Esercizi Completi</button>
+    <button class="tab-btn" onclick="showTab('flash-indef')">🃏 Flash Indefiniti</button>
+    <button class="tab-btn" onclick="showTab('flash-def')">🃏 Flash Definiti</button>
+</nav>
+
+<!-- ================================================================== -->
+<!--                SCHEDA 1: TEORIA INTEGRALE INDEFINITO               -->
+<!-- ================================================================== -->
+<section class="tab-content active" id="teoria-indef">
+
+    <!-- Intro -->
+    <div class="card">
+        <h2>📘 L'Integrale Indefinito</h2>
+        <p>L'integrale indefinito è l'operazione <strong>inversa della derivazione</strong>. Se la derivata ci dice "quanto velocemente cambia una funzione", l'integrale ci permette di risalire alla funzione originaria partendo dalla sua derivata.</p>
+
+        <div class="def-box">
+            <div class="box-title">📌 Definizione — Primitiva</div>
+            <p>Data una funzione $f(x)$ continua in un intervallo $I$, si dice <strong>primitiva</strong> di $f(x)$ ogni funzione $F(x)$ tale che:</p>
+            $$F'(x) = f(x) \quad \forall x \in I$$
+        </div>
+
+        <div class="def-box">
+            <div class="box-title">📌 Definizione — Integrale Indefinito</div>
+            <p>L'<strong>integrale indefinito</strong> di $f(x)$ è l'insieme di tutte le primitive di $f(x)$:</p>
+            $$\int f(x)\, dx = F(x) + C$$
+            <p>dove $C \in \mathbb{R}$ è una costante arbitraria detta <strong>costante di integrazione</strong>.</p>
+        </div>
+
+        <div class="note-box">
+            <div class="box-title">💡 Perché la costante $C$?</div>
+            <p>Se $F(x)$ è una primitiva di $f(x)$, anche $F(x) + 7$, $F(x) - 3$, $F(x) + \pi$ sono primitive, perché la derivata di una costante è zero. Quindi le primitive differiscono tra loro per una costante additiva. Geometricamente, le primitive formano una <strong>famiglia di curve</strong> traslate verticalmente.</p>
+        </div>
+    </div>
+
+    <!-- Proprietà di linearità -->
+    <div class="card secondary">
+        <h2>⚙️ Proprietà dell'Integrale Indefinito</h2>
+
+        <h3>1. Linearità (somma)</h3>
+        <div class="formula-box">
+            $$\int \bigl[f(x) + g(x)\bigr]\, dx = \int f(x)\, dx + \int g(x)\, dx$$
+        </div>
+        <p>L'integrale della somma è uguale alla somma degli integrali.</p>
+
+        <h3>2. Linearità (costante moltiplicativa)</h3>
+        <div class="formula-box">
+            $$\int k \cdot f(x)\, dx = k \cdot \int f(x)\, dx \qquad (k \in \mathbb{R})$$
+        </div>
+        <p>Una costante moltiplicativa può essere portata fuori dal segno di integrale.</p>
+
+        <div class="warning-box">
+            <div class="box-title">⚠️ Attenzione!</div>
+            <p><strong>NON</strong> esiste una regola analoga per il prodotto:</p>
+            $$\int f(x) \cdot g(x)\, dx \neq \int f(x)\,dx \cdot \int g(x)\, dx$$
+            <p>L'integrale di un prodotto <em>non</em> è il prodotto degli integrali!</p>
+        </div>
+    </div>
+
+    <!-- Tabella integrali fondamentali -->
+    <div class="card">
+        <h2>📊 Tabella degli Integrali Fondamentali</h2>
+        <p>Queste formule si ricavano "invertendo" le corrispondenti regole di derivazione.</p>
+
+        <table class="formula-table">
+            <thead>
+                <tr><th>Funzione $f(x)$</th><th>Integrale $\int f(x)\,dx$</th><th>Note</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>$k$ (costante)</td><td>$kx + C$</td><td></td></tr>
+                <tr><td>$x^n$</td><td>$\dfrac{x^{n+1}}{n+1} + C$</td><td>$n \neq -1$</td></tr>
+                <tr><td>$\dfrac{1}{x}$</td><td>$\ln|x| + C$</td><td>$x \neq 0$</td></tr>
+                <tr><td>$e^x$</td><td>$e^x + C$</td><td></td></tr>
+                <tr><td>$a^x$</td><td>$\dfrac{a^x}{\ln a} + C$</td><td>$a > 0, a \neq 1$</td></tr>
+                <tr><td>$\sin x$</td><td>$-\cos x + C$</td><td></td></tr>
+                <tr><td>$\cos x$</td><td>$\sin x + C$</td><td></td></tr>
+                <tr><td>$\dfrac{1}{\cos^2 x}$</td><td>$\tan x + C$</td><td></td></tr>
+                <tr><td>$\dfrac{1}{\sin^2 x}$</td><td>$-\cot x + C$</td><td></td></tr>
+                <tr><td>$\dfrac{1}{\sqrt{1-x^2}}$</td><td>$\arcsin x + C$</td><td>$|x| < 1$</td></tr>
+                <tr><td>$\dfrac{-1}{\sqrt{1-x^2}}$</td><td>$\arccos x + C$</td><td>$|x| < 1$</td></tr>
+                <tr><td>$\dfrac{1}{1+x^2}$</td><td>$\arctan x + C$</td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Integrazione per sostituzione -->
+    <div class="card accent">
+        <h2>🔄 Metodo di Sostituzione</h2>
+        <p>Se l'integranda contiene una funzione composta, possiamo "sostituire" la funzione interna con una nuova variabile.</p>
+
+        <div class="thm-box">
+            <div class="box-title">📐 Regola</div>
+            <p>Se $f(x) = g\bigl(\varphi(x)\bigr) \cdot \varphi'(x)$, allora:</p>
+            $$\int g\bigl(\varphi(x)\bigr) \cdot \varphi'(x)\, dx = G\bigl(\varphi(x)\bigr) + C$$
+            <p>dove $G$ è una primitiva di $g$.</p>
+        </div>
+
+        <h3>Schema operativo</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="step-label">Individua la funzione composta</div>
+                Riconosci la "parte interna" $\varphi(x)$ e poni $t = \varphi(x)$.
+            </div>
+            <div class="step">
+                <div class="step-label">Calcola il differenziale</div>
+                Da $t = \varphi(x)$ ricavi $dt = \varphi'(x)\,dx$, quindi $dx = \dfrac{dt}{\varphi'(x)}$.
+            </div>
+            <div class="step">
+                <div class="step-label">Sostituisci</div>
+                Riscrivi tutto l'integrale in funzione di $t$ e $dt$.
+            </div>
+            <div class="step">
+                <div class="step-label">Integra in $t$</div>
+                Calcola l'integrale nella nuova variabile.
+            </div>
+            <div class="step">
+                <div class="step-label">Ritorna alla variabile originale</div>
+                Sostituisci $t = \varphi(x)$ nel risultato.
+            </div>
+        </div>
+
+        <h3>Integrali notevoli (da sostituzione)</h3>
+        <table class="formula-table">
+            <thead>
+                <tr><th>Schema</th><th>Risultato</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>$\displaystyle\int \bigl[f(x)\bigr]^n \cdot f'(x)\,dx$</td><td>$\dfrac{\bigl[f(x)\bigr]^{n+1}}{n+1} + C \quad (n \neq -1)$</td></tr>
+                <tr><td>$\displaystyle\int \dfrac{f'(x)}{f(x)}\,dx$</td><td>$\ln\bigl|f(x)\bigr| + C$</td></tr>
+                <tr><td>$\displaystyle\int e^{f(x)} \cdot f'(x)\,dx$</td><td>$e^{f(x)} + C$</td></tr>
+                <tr><td>$\displaystyle\int \dfrac{f'(x)}{\sqrt{1-\bigl[f(x)\bigr]^2}}\,dx$</td><td>$\arcsin\bigl(f(x)\bigr) + C$</td></tr>
+                <tr><td>$\displaystyle\int \dfrac{f'(x)}{1+\bigl[f(x)\bigr]^2}\,dx$</td><td>$\arctan\bigl(f(x)\bigr) + C$</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Integrazione per parti -->
+    <div class="card success">
+        <h2>🤝 Integrazione per Parti</h2>
+
+        <div class="thm-box">
+            <div class="box-title">📐 Formula di integrazione per parti</div>
+            $$\int f(x) \cdot g'(x)\, dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x)\, dx$$
+            <p>Oppure, nella notazione compatta con $u = f(x)$ e $dv = g'(x)\,dx$:</p>
+            $$\int u\, dv = u \cdot v - \int v\, du$$
+        </div>
+
+        <h3>Come scegliere $u$ e $dv$?</h3>
+        <p>Un criterio utile è la regola <strong>LIATE</strong> (scegli come $u$ la funzione che appare prima in questa lista):</p>
+        <ol>
+            <li><strong>L</strong> — Logaritmiche: $\ln x$, $\log x$</li>
+            <li><strong>I</strong> — Inverse trigonometriche: $\arctan x$, $\arcsin x$</li>
+            <li><strong>A</strong> — Algebriche (polinomi): $x^2$, $3x$, ecc.</li>
+            <li><strong>T</strong> — Trigonometriche: $\sin x$, $\cos x$</li>
+            <li><strong>E</strong> — Esponenziali: $e^x$, $2^x$</li>
+        </ol>
+
+        <div class="example-box">
+            <div class="box-title">📝 Esempio rapido</div>
+            <p>$\displaystyle\int x \cdot e^x\, dx$</p>
+            <p>Per LIATE: $u = x$ (algebrica) e $dv = e^x dx$ (esponenziale).</p>
+            <p>$du = dx$, $v = e^x$.</p>
+            <p>$= x \cdot e^x - \int e^x\, dx = x \cdot e^x - e^x + C = e^x(x - 1) + C$</p>
+        </div>
+    </div>
+
+    <!-- Integrali di funzioni razionali fratte -->
+    <div class="card warning">
+        <h2>📐 Integrali di Funzioni Razionali Fratte</h2>
+        <p>Una funzione razionale ha la forma $\dfrac{P(x)}{Q(x)}$ dove $P$ e $Q$ sono polinomi.</p>
+
+        <h3>Caso 1: Grado numeratore ≥ Grado denominatore</h3>
+        <p>Esegui la <strong>divisione tra polinomi</strong> per ottenere:</p>
+        $$\frac{P(x)}{Q(x)} = D(x) + \frac{R(x)}{Q(x)}$$
+        <p>dove $\text{grado}(R) < \text{grado}(Q)$. Poi integri separatamente.</p>
+
+        <h3>Caso 2: Denominatore di primo grado — $\dfrac{A}{ax+b}$</h3>
+        <div class="formula-box">
+            $$\int \frac{A}{ax+b}\,dx = \frac{A}{a}\ln|ax+b| + C$$
+        </div>
+
+        <h3>Caso 3: Denominatore di secondo grado con $\Delta > 0$</h3>
+        <p>Se $Q(x) = a(x - x_1)(x - x_2)$, decomponi in <strong>fratti semplici</strong>:</p>
+        <div class="formula-box">
+            $$\frac{P(x)}{(x - x_1)(x - x_2)} = \frac{A}{x - x_1} + \frac{B}{x - x_2}$$
+        </div>
+        <p>Trova $A$ e $B$ con il metodo di Heaviside o per confronto dei coefficienti.</p>
+
+        <h3>Caso 4: Denominatore di secondo grado con $\Delta < 0$</h3>
+        <p>Si riconduce alla forma:</p>
+        <div class="formula-box">
+            $$\int \frac{dx}{x^2 + a^2} = \frac{1}{a}\arctan\frac{x}{a} + C$$
+        </div>
+
+        <h3>Caso 5: Denominatore di secondo grado con $\Delta = 0$</h3>
+        <div class="formula-box">
+            $$\int \frac{A}{(x - x_0)^2}\,dx = -\frac{A}{x - x_0} + C$$
+        </div>
+    </div>
+
+</section>
+
+<!-- ================================================================== -->
+<!--                SCHEDA 2: TEORIA INTEGRALE DEFINITO                 -->
+<!-- ================================================================== -->
+<section class="tab-content" id="teoria-def">
+
+    <!-- Definizione di Integrale Definito -->
+    <div class="card">
+        <h2>📗 L'Integrale Definito</h2>
+
+        <div class="def-box">
+            <div class="box-title">📌 Definizione — Somma di Riemann</div>
+            <p>Sia $f(x)$ una funzione continua in $[a, b]$. Dividiamo l'intervallo in $n$ sottointervalli di ampiezza $\Delta x = \dfrac{b-a}{n}$ e scegliamo un punto $c_k$ in ciascuno. La <strong>somma di Riemann</strong> è:</p>
+            $$S_n = \sum_{k=1}^{n} f(c_k)\,\Delta x$$
+        </div>
+
+        <div class="def-box">
+            <div class="box-title">📌 Definizione — Integrale Definito</div>
+            <p>L'<strong>integrale definito</strong> di $f(x)$ tra $a$ e $b$ è il limite della somma di Riemann:</p>
+            $$\int_a^b f(x)\, dx = \lim_{n \to +\infty} \sum_{k=1}^{n} f(c_k)\,\Delta x$$
+            <p>Questo limite esiste sempre se $f$ è continua in $[a, b]$ (o ha al più un numero finito di discontinuità di prima specie).</p>
+        </div>
+
+        <div class="note-box">
+            <div class="box-title">💡 Significato geometrico</div>
+            <p>Se $f(x) \geq 0$ in $[a, b]$, l'integrale definito rappresenta l'<strong>area della regione</strong> compresa tra il grafico di $f$, l'asse $x$ e le rette $x = a$, $x = b$.</p>
+            <p>Se $f(x)$ cambia segno, l'integrale calcola l'<strong>area con segno</strong> (area algebrica): le parti sotto l'asse $x$ contribuiscono negativamente.</p>
+        </div>
+    </div>
+
+    <!-- Teorema Fondamentale del Calcolo -->
+    <div class="card success">
+        <h2>🏛️ Teorema Fondamentale del Calcolo Integrale</h2>
+
+        <div class="thm-box">
+            <div class="box-title">📐 Teorema di Torricelli-Barrow</div>
+            <p>Se $f(x)$ è continua in $[a, b]$ e $F(x)$ è una sua primitiva, allora:</p>
+            $$\int_a^b f(x)\, dx = F(b) - F(a) = \bigl[F(x)\bigr]_a^b$$
+            <p>Questo teorema collega l'integrale indefinito (trovare primitive) con l'integrale definito (calcolare aree).</p>
+        </div>
+
+        <div class="example-box">
+            <div class="box-title">📝 Esempio</div>
+            <p>$\displaystyle\int_1^3 2x\, dx = \bigl[x^2\bigr]_1^3 = 3^2 - 1^2 = 9 - 1 = 8$</p>
+        </div>
+    </div>
+
+    <!-- Proprietà dell'integrale definito -->
+    <div class="card secondary">
+        <h2>⚙️ Proprietà dell'Integrale Definito</h2>
+
+        <h3>1. Integrale con estremi uguali</h3>
+        <div class="formula-box blue">
+            $$\int_a^a f(x)\, dx = 0$$
+        </div>
+
+        <h3>2. Scambio degli estremi</h3>
+        <div class="formula-box blue">
+            $$\int_a^b f(x)\, dx = -\int_b^a f(x)\, dx$$
+        </div>
+
+        <h3>3. Linearità</h3>
+        <div class="formula-box blue">
+            $$\int_a^b \bigl[\alpha f(x) + \beta g(x)\bigr]\, dx = \alpha \int_a^b f(x)\, dx + \beta \int_a^b g(x)\, dx$$
+        </div>
+
+        <h3>4. Additività rispetto all'intervallo</h3>
+        <div class="formula-box blue">
+            $$\int_a^b f(x)\, dx = \int_a^c f(x)\, dx + \int_c^b f(x)\, dx \qquad (a < c < b)$$
+        </div>
+
+        <h3>5. Confronto (monotonia)</h3>
+        <div class="formula-box blue">
+            $$\text{Se } f(x) \leq g(x) \ \forall x \in [a,b], \text{ allora } \int_a^b f(x)\,dx \leq \int_a^b g(x)\,dx$$
+        </div>
+    </div>
+
+    <!-- Calcolo di Aree -->
+    <div class="card accent">
+        <h2>📐 Calcolo di Aree</h2>
+
+        <h3>Caso 1: $f(x) \geq 0$ in $[a, b]$</h3>
+        <div class="formula-box orange">
+            $$\mathcal{A} = \int_a^b f(x)\, dx$$
+        </div>
+
+        <h3>Caso 2: $f(x) \leq 0$ in $[a, b]$</h3>
+        <p>L'integrale dà un valore negativo, ma l'area è sempre positiva:</p>
+        <div class="formula-box orange">
+            $$\mathcal{A} = -\int_a^b f(x)\, dx = \int_a^b \bigl|f(x)\bigr|\, dx$$
+        </div>
+
+        <h3>Caso 3: $f(x)$ cambia segno in $[a, b]$</h3>
+        <p>Devi trovare gli <strong>zeri</strong> della funzione nell'intervallo e calcolare l'integrale a pezzi:</p>
+        <div class="formula-box orange">
+            $$\mathcal{A} = \int_a^b \bigl|f(x)\bigr|\, dx = \int_a^{c} f(x)\,dx - \int_{c}^{b} f(x)\,dx$$
+        </div>
+        <p>(se $f \geq 0$ in $[a,c]$ e $f \leq 0$ in $[c,b]$)</p>
+
+        <h3>Caso 4: Area tra due curve</h3>
+        <p>Date $f(x)$ e $g(x)$ con $f(x) \geq g(x)$ in $[a, b]$:</p>
+        <div class="formula-box orange">
+            $$\mathcal{A} = \int_a^b \bigl[f(x) - g(x)\bigr]\, dx$$
+        </div>
+        <p>Se le curve si intersecano, trova i punti di intersezione e calcola l'area a pezzi usando il valore assoluto:</p>
+        <div class="formula-box orange">
+            $$\mathcal{A} = \int_a^b \bigl|f(x) - g(x)\bigr|\, dx$$
+        </div>
+    </div>
+
+    <!-- Volumi di solidi di rotazione -->
+    <div class="card">
+        <h2>🔄 Volumi di Solidi di Rotazione</h2>
+
+        <div class="def-box">
+            <div class="box-title">📌 Volume per rotazione attorno all'asse $x$</div>
+            <p>Ruotando attorno all'asse $x$ il grafico di $f(x)$ per $x \in [a,b]$:</p>
+            $$V = \pi \int_a^b \bigl[f(x)\bigr]^2\, dx$$
+            <p><em>Idea:</em> ogni "fettina" a distanza $x$ è un disco di raggio $f(x)$ e spessore $dx$, con area $\pi [f(x)]^2$.</p>
+        </div>
+
+        <div class="def-box">
+            <div class="box-title">📌 Volume per rotazione attorno all'asse $y$</div>
+            <p>Se $x = g(y)$ per $y \in [c,d]$ (funzione espressa rispetto a $y$):</p>
+            $$V = \pi \int_c^d \bigl[g(y)\bigr]^2\, dy$$
+        </div>
+
+        <div class="def-box">
+            <div class="box-title">📌 Volume tra due funzioni (metodo dei gusci/dischi cavi)</div>
+            <p>Se ruotiamo attorno all'asse $x$ la regione tra $f(x)$ e $g(x)$ con $f(x) \geq g(x) \geq 0$:</p>
+            $$V = \pi \int_a^b \left\{\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\right\}\, dx$$
+        </div>
+
+        <div class="example-box">
+            <div class="box-title">📝 Esempio: Volume del cono</div>
+            <p>La retta $f(x) = \dfrac{r}{h}\,x$ ruotata attorno all'asse $x$ per $x \in [0, h]$ genera un cono:</p>
+            <p>$V = \pi \int_0^h \left(\dfrac{r}{h}x\right)^2 dx = \pi\,\dfrac{r^2}{h^2}\int_0^h x^2\,dx = \pi\,\dfrac{r^2}{h^2}\cdot\dfrac{h^3}{3} = \dfrac{1}{3}\pi r^2 h$ ✓</p>
+        </div>
+    </div>
+
+    <!-- Valore medio -->
+    <div class="card warning">
+        <h2>📊 Valore Medio di una Funzione</h2>
+
+        <div class="thm-box">
+            <div class="box-title">📐 Teorema della media integrale</div>
+            <p>Se $f(x)$ è continua in $[a, b]$, esiste almeno un punto $c \in [a, b]$ tale che:</p>
+            $$f(c) = \frac{1}{b - a}\int_a^b f(x)\, dx$$
+        </div>
+
+        <div class="def-box">
+            <div class="box-title">📌 Valore medio</div>
+            <p>Il <strong>valore medio</strong> di $f(x)$ nell'intervallo $[a, b]$ è:</p>
+            $$\bar{f} = \frac{1}{b - a}\int_a^b f(x)\, dx$$
+        </div>
+
+        <div class="note-box">
+            <div class="box-title">💡 Interpretazione geometrica</div>
+            <p>Il valore medio $\bar{f}$ è l'altezza del <strong>rettangolo</strong> che ha la stessa base $(b-a)$ e la stessa area della regione sotto il grafico di $f$ in $[a, b]$. In pratica:</p>
+            $$\text{Area sotto } f = (b - a) \cdot \bar{f}$$
+        </div>
+
+        <div class="example-box">
+            <div class="box-title">📝 Esempio</div>
+            <p>Valore medio di $f(x) = x^2$ in $[0, 3]$:</p>
+            <p>$\bar{f} = \dfrac{1}{3 - 0}\displaystyle\int_0^3 x^2\, dx = \dfrac{1}{3}\left[\dfrac{x^3}{3}\right]_0^3 = \dfrac{1}{3}\cdot\dfrac{27}{3} = \dfrac{1}{3}\cdot 9 = 3$</p>
+        </div>
+    </div>
+
+    <!-- Funzione integrale -->
+    <div class="card">
+        <h2>📈 La Funzione Integrale</h2>
+
+        <div class="def-box">
+            <div class="box-title">📌 Definizione</div>
+            <p>Data $f(t)$ continua in un intervallo $I$ e fissato $a \in I$, la <strong>funzione integrale</strong> è:</p>
+            $$F(x) = \int_a^x f(t)\, dt$$
+        </div>
+
+        <div class="thm-box">
+            <div class="box-title">📐 Teorema fondamentale (seconda parte)</div>
+            <p>Se $f$ è continua, allora $F(x) = \displaystyle\int_a^x f(t)\, dt$ è derivabile e:</p>
+            $$F'(x) = f(x)$$
+            <p>Quindi la funzione integrale è una primitiva di $f$.</p>
+        </div>
+    </div>
+
+</section>
+<!-- ================================================================== -->
+<!--                SCHEDA 3: SCHEMI RIASSUNTIVI                        -->
+<!-- ================================================================== -->
+<section class="tab-content" id="schemi">
+
+    <div class="card">
+        <h2>📋 Schemi Riassuntivi per Svolgere gli Esercizi</h2>
+        <p>Utilizza questi schemi come riferimento rapido durante lo svolgimento degli esercizi.</p>
+    </div>
+
+    <div class="schema-container">
+
+        <!-- Schema 1 -->
+        <div class="schema-card">
+            <h3>🔢 Integrali Immediati</h3>
+            <p style="font-size:0.88rem;">
+                $\int x^n dx = \dfrac{x^{n+1}}{n+1}+C \quad (n\neq-1)$<br><br>
+                $\int \dfrac{1}{x}\,dx = \ln|x|+C$<br><br>
+                $\int e^x dx = e^x+C$<br><br>
+                $\int a^x dx = \dfrac{a^x}{\ln a}+C$<br><br>
+                $\int \sin x\,dx = -\cos x+C$<br><br>
+                $\int \cos x\,dx = \sin x+C$<br><br>
+                $\int \dfrac{1}{\cos^2 x}\,dx = \tan x+C$<br><br>
+                $\int \dfrac{1}{1+x^2}\,dx = \arctan x+C$<br><br>
+                $\int \dfrac{1}{\sqrt{1-x^2}}\,dx = \arcsin x+C$
+            </p>
+        </div>
+
+        <!-- Schema 2 -->
+        <div class="schema-card blue">
+            <h3>🔄 Integrali Composti (quasi-immediati)</h3>
+            <p style="font-size:0.88rem;">
+                $\int [f(x)]^n f'(x)\,dx = \dfrac{[f(x)]^{n+1}}{n+1}+C$<br><br>
+                $\int \dfrac{f'(x)}{f(x)}\,dx = \ln|f(x)|+C$<br><br>
+                $\int e^{f(x)}f'(x)\,dx = e^{f(x)}+C$<br><br>
+                $\int \sin[f(x)]f'(x)\,dx = -\cos[f(x)]+C$<br><br>
+                $\int \cos[f(x)]f'(x)\,dx = \sin[f(x)]+C$<br><br>
+                $\int \dfrac{f'(x)}{1+[f(x)]^2}\,dx = \arctan[f(x)]+C$
+            </p>
+        </div>
+
+        <!-- Schema 3 -->
+        <div class="schema-card orange">
+            <h3>🤝 Schema — Per Parti</h3>
+            <p style="font-size:0.88rem;">
+                <strong>Formula:</strong><br>
+                $\int u\,dv = uv - \int v\,du$<br><br>
+                <strong>Regola LIATE per scegliere $u$:</strong><br>
+                1. <strong>L</strong>ogaritmiche<br>
+                2. <strong>I</strong>nverse trig.<br>
+                3. <strong>A</strong>lgebriche (polinomi)<br>
+                4. <strong>T</strong>rigonometriche<br>
+                5. <strong>E</strong>sponsenziali<br><br>
+                <strong>Casi tipici:</strong><br>
+                • $\int x^n e^x dx$ → $u=x^n$<br>
+                • $\int x^n \ln x\,dx$ → $u=\ln x$<br>
+                • $\int x^n \sin x\,dx$ → $u=x^n$<br>
+                • $\int e^x\sin x\,dx$ → parti 2 volte
+            </p>
+        </div>
+
+        <!-- Schema 4 -->
+        <div class="schema-card green">
+            <h3>📐 Schema — Fratti Semplici</h3>
+            <p style="font-size:0.88rem;">
+                <strong>1.</strong> Se grado(N) ≥ grado(D): divisione.<br><br>
+                <strong>2.</strong> Fattorizza il denominatore.<br><br>
+                <strong>3.</strong> Decomponi:<br>
+                • Fattore $(ax+b)$ → $\dfrac{A}{ax+b}$<br>
+                • Fattore $(ax+b)^2$ → $\dfrac{A}{ax+b}+\dfrac{B}{(ax+b)^2}$<br>
+                • $ax^2+bx+c$ irriducibile → $\dfrac{Ax+B}{ax^2+bx+c}$<br><br>
+                <strong>4.</strong> Trova le costanti (metodo confronto o Heaviside).<br><br>
+                <strong>5.</strong> Integra ogni fratto semplice.
+            </p>
+        </div>
+
+        <!-- Schema 5 -->
+        <div class="schema-card">
+            <h3>📐 Aree — Procedura</h3>
+            <p style="font-size:0.88rem;">
+                <strong>Area sotto una curva:</strong><br>
+                1. Studia il segno di $f(x)$ in $[a,b]$<br>
+                2. Se $f\geq 0$: $\mathcal{A}=\int_a^b f(x)\,dx$<br>
+                3. Se $f\leq 0$: $\mathcal{A}=-\int_a^b f(x)\,dx$<br>
+                4. Se $f$ cambia segno in $c$:<br>
+                $\mathcal{A}=\int_a^c f(x)\,dx - \int_c^b f(x)\,dx$<br><br>
+                <strong>Area tra due curve:</strong><br>
+                1. Trova intersezioni: $f(x)=g(x)$<br>
+                2. Stabilisci chi sta sopra<br>
+                3. $\mathcal{A}=\int_a^b|f(x)-g(x)|\,dx$
+            </p>
+        </div>
+
+        <!-- Schema 6 -->
+        <div class="schema-card blue">
+            <h3>🔄 Volumi & Valore Medio</h3>
+            <p style="font-size:0.88rem;">
+                <strong>Volume (rotazione attorno asse $x$):</strong><br>
+                $V=\pi\int_a^b [f(x)]^2\,dx$<br><br>
+                <strong>Volume tra due curve:</strong><br>
+                $V=\pi\int_a^b\left\{[f(x)]^2-[g(x)]^2\right\}dx$<br><br>
+                <strong>Volume (rotazione attorno asse $y$):</strong><br>
+                $V=\pi\int_c^d [g(y)]^2\,dy$<br><br>
+                <strong>Valore medio:</strong><br>
+                $\bar{f}=\dfrac{1}{b-a}\int_a^b f(x)\,dx$
+            </p>
+        </div>
+
+        <!-- Schema 7 -->
+        <div class="schema-card orange">
+            <h3>⚠️ Errori Comuni da Evitare</h3>
+            <p style="font-size:0.88rem;">
+                ❌ Dimenticare la costante $C$ nell'indefinito<br><br>
+                ❌ $\int\frac{1}{x}\,dx = \frac{x^0}{0}$ → NO! È $\ln|x|+C$<br><br>
+                ❌ $\int\sin x\,dx = \cos x$ → NO! È $-\cos x+C$<br><br>
+                ❌ Confondere: $\int\frac{1}{x^2}\,dx \neq \ln(x^2)$<br>
+                &nbsp;&nbsp;&nbsp;Corretto: $= -\frac{1}{x}+C$<br><br>
+                ❌ Nelle aree: non usare $|f(x)|$ quando $f<0$<br><br>
+                ❌ Nei volumi: dimenticare il $\pi$ davanti<br><br>
+                ❌ Per parti: errore di segno nel $-\int v\,du$<br><br>
+                ❌ Integrale definito: scambiare $F(b)-F(a)$ con $F(a)-F(b)$
+            </p>
+        </div>
+
+        <!-- Schema 8 -->
+        <div class="schema-card green">
+            <h3>🔍 Come Riconoscere il Metodo</h3>
+            <p style="font-size:0.88rem;">
+                <strong>Vedi una funzione composta?</strong><br>
+                → Prova la sostituzione / integrale composto<br><br>
+                <strong>Vedi prodotto di due funzioni "diverse"?</strong><br>
+                → Prova per parti (es. $x\cdot e^x$, $x\cdot\ln x$)<br><br>
+                <strong>Vedi una frazione con polinomi?</strong><br>
+                → Fratti semplici<br><br>
+                <strong>Vedi $\frac{f'(x)}{f(x)}$?</strong><br>
+                → È $\ln|f(x)|+C$<br><br>
+                <strong>Vedi $[f(x)]^n \cdot f'(x)$?</strong><br>
+                → È $\frac{[f(x)]^{n+1}}{n+1}+C$<br><br>
+                <strong>Trucco:</strong> Deriva sempre il risultato per verificare!
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!--          SCHEDA 4: ESERCIZI GUIDATI (INTERATTIVI)                  -->
+<!-- ================================================================== -->
+<section class="tab-content" id="esercizi-guidati">
+
+    <div class="card">
+        <h2>🔍 Esercizi Guidati — Step by Step</h2>
+        <p>Clicca sui pulsanti per rivelare progressivamente i passaggi. Prova a ragionare su ogni step prima di proseguire!</p>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 1 ============ -->
+    <div class="exercise-container" id="eg1">
+        <h3>Esercizio Guidato 1 — Integrale indefinito (per parti)</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int x \cos x\, dx$
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg1-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg1-hint">
+            Osserva che abbiamo il prodotto di una funzione algebrica ($x$) per una trigonometrica ($\cos x$). Questo è il caso classico dell'<strong>integrazione per parti</strong>!
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg1-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg1-s1">
+                <div class="step-label">Passo 1: Scelta di $u$ e $dv$</div>
+                <p>Applichiamo la regola LIATE: la funzione algebrica $x$ viene prima della trigonometrica $\cos x$.</p>
+                <p>Scegliamo:</p>
+                <ul>
+                    <li>$u = x \quad \Rightarrow \quad du = dx$</li>
+                    <li>$dv = \cos x\, dx \quad \Rightarrow \quad v = \sin x$</li>
+                </ul>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg1-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg1-s2">
+                <div class="step-label">Passo 2: Applicazione della formula</div>
+                <p>$\int u\,dv = u \cdot v - \int v\, du$</p>
+                <p>$\int x \cos x\, dx = x \cdot \sin x - \int \sin x\, dx$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg1-s3')">Mostra Passo 3</button>
+            <div class="hidden-content step-content" id="eg1-s3">
+                <div class="step-label">Passo 3: Risolvere l'integrale residuo</div>
+                <p>$\int \sin x\, dx = -\cos x + C$</p>
+                <p>Quindi:</p>
+                <p>$\int x \cos x\, dx = x \sin x - (-\cos x) + C = x\sin x + \cos x + C$</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg1-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg1-sol">
+                <div class="formula-box green">
+                    $$\int x \cos x\, dx = x\sin x + \cos x + C$$
+                </div>
+                <p><strong>Verifica:</strong> derivando $x\sin x + \cos x + C$ otteniamo: $\sin x + x\cos x - \sin x = x\cos x$ ✓</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 2 ============ -->
+    <div class="exercise-container" id="eg2">
+        <h3>Esercizio Guidato 2 — Integrale composto</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \frac{2x}{x^2 + 1}\, dx$
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg2-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg2-hint">
+            Osserva il numeratore: $2x$ è esattamente la derivata del denominatore $x^2 + 1$. Riconosci la struttura $\frac{f'(x)}{f(x)}$!
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg2-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg2-s1">
+                <div class="step-label">Passo 1: Riconoscimento della struttura</div>
+                <p>Poniamo $f(x) = x^2 + 1$. Allora $f'(x) = 2x$.</p>
+                <p>L'integrale ha la forma: $\displaystyle\int \frac{f'(x)}{f(x)}\, dx$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg2-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg2-s2">
+                <div class="step-label">Passo 2: Applicazione della formula</div>
+                <p>Sappiamo che $\displaystyle\int \frac{f'(x)}{f(x)}\, dx = \ln|f(x)| + C$</p>
+                <p>Poiché $x^2 + 1 > 0$ sempre, il valore assoluto non è necessario.</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg2-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg2-sol">
+                <div class="formula-box green">
+                    $$\int \frac{2x}{x^2 + 1}\, dx = \ln(x^2 + 1) + C$$
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 3 ============ -->
+    <div class="exercise-container" id="eg3">
+        <h3>Esercizio Guidato 3 — Integrale con sostituzione</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \sqrt{2x+3}\, dx$
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg3-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg3-hint">
+            La funzione sotto radice è lineare: poni $t = 2x+3$.
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg3-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg3-s1">
+                <div class="step-label">Passo 1: Sostituzione</div>
+                <p>Poniamo $t = 2x + 3$, da cui $dt = 2\,dx$, cioè $dx = \dfrac{dt}{2}$.</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg3-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg3-s2">
+                <div class="step-label">Passo 2: Riscrittura e calcolo</div>
+                <p>$\displaystyle\int \sqrt{t}\cdot\frac{dt}{2} = \frac{1}{2}\int t^{1/2}\,dt = \frac{1}{2}\cdot\frac{t^{3/2}}{3/2}+C = \frac{1}{3}t^{3/2}+C$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg3-s3')">Mostra Passo 3</button>
+            <div class="hidden-content step-content" id="eg3-s3">
+                <div class="step-label">Passo 3: Ritorno alla variabile originale</div>
+                <p>Sostituendo $t = 2x+3$:</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg3-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg3-sol">
+                <div class="formula-box green">
+                    $$\int \sqrt{2x+3}\, dx = \frac{1}{3}(2x+3)^{3/2} + C$$
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 4 ============ -->
+    <div class="exercise-container" id="eg4">
+        <h3>Esercizio Guidato 4 — Fratti semplici</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \frac{3}{x^2 - 1}\, dx$
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg4-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg4-hint">
+            Fattorizza il denominatore: $x^2 - 1 = (x-1)(x+1)$. Poi decomponi in fratti semplici.
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg4-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg4-s1">
+                <div class="step-label">Passo 1: Decomposizione</div>
+                <p>$\dfrac{3}{(x-1)(x+1)} = \dfrac{A}{x-1} + \dfrac{B}{x+1}$</p>
+                <p>Moltiplicando entrambi i membri per $(x-1)(x+1)$:</p>
+                <p>$3 = A(x+1) + B(x-1)$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg4-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg4-s2">
+                <div class="step-label">Passo 2: Trovare A e B (metodo di Heaviside)</div>
+                <p><strong>Per $x = 1$:</strong> $3 = A(2) + B(0)$ → $A = \dfrac{3}{2}$</p>
+                <p><strong>Per $x = -1$:</strong> $3 = A(0) + B(-2)$ → $B = -\dfrac{3}{2}$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg4-s3')">Mostra Passo 3</button>
+            <div class="hidden-content step-content" id="eg4-s3">
+                <div class="step-label">Passo 3: Integrazione</div>
+                <p>$\displaystyle\int \frac{3}{x^2-1}\,dx = \frac{3}{2}\int\frac{dx}{x-1} - \frac{3}{2}\int\frac{dx}{x+1}$</p>
+                <p>$= \dfrac{3}{2}\ln|x-1| - \dfrac{3}{2}\ln|x+1| + C$</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg4-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg4-sol">
+                <div class="formula-box green">
+                    $$\int \frac{3}{x^2-1}\,dx = \frac{3}{2}\ln\left|\frac{x-1}{x+1}\right| + C$$
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 5 ============ -->
+    <div class="exercise-container" id="eg5">
+        <h3>Esercizio Guidato 5 — Integrale definito e area</h3>
+        <div class="exercise-text">
+            Calcolare l'area della regione compresa tra il grafico di $f(x) = x^2 - 4$ e l'asse $x$.
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg5-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg5-hint">
+            Prima trova dove $f(x)$ interseca l'asse $x$ (gli zeri) e poi studia il segno. La parabola $x^2 - 4$ è rivolta verso l'alto e si trova sotto l'asse $x$ tra i suoi zeri.
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg5-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg5-s1">
+                <div class="step-label">Passo 1: Trovare gli zeri</div>
+                <p>$x^2 - 4 = 0 \Rightarrow x^2 = 4 \Rightarrow x = \pm 2$</p>
+                <p>Gli zeri sono $x = -2$ e $x = 2$.</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg5-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg5-s2">
+                <div class="step-label">Passo 2: Studio del segno</div>
+                <p>Per $x \in (-2, 2)$: $f(x) = x^2 - 4 < 0$ (la parabola è sotto l'asse $x$).</p>
+                <p>Quindi per calcolare l'<strong>area</strong> (che è sempre positiva) dobbiamo prendere l'opposto dell'integrale.</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg5-s3')">Mostra Passo 3</button>
+            <div class="hidden-content step-content" id="eg5-s3">
+                <div class="step-label">Passo 3: Calcolo dell'integrale</div>
+                <p>$\displaystyle\int_{-2}^{2}(x^2-4)\,dx = \left[\frac{x^3}{3}-4x\right]_{-2}^{2}$</p>
+                <p>$= \left(\dfrac{8}{3}-8\right) - \left(\dfrac{-8}{3}+8\right)$</p>
+                <p>$= \left(-\dfrac{16}{3}\right) - \left(\dfrac{16}{3}\right) = -\dfrac{32}{3}$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg5-s4')">Mostra Passo 4</button>
+            <div class="hidden-content step-content" id="eg5-s4">
+                <div class="step-label">Passo 4: Calcolo dell'area</div>
+                <p>Poiché $f(x) \leq 0$ nell'intervallo, l'area è:</p>
+                <p>$\mathcal{A} = -\displaystyle\int_{-2}^{2}(x^2-4)\,dx = -\left(-\frac{32}{3}\right) = \frac{32}{3}$</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg5-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg5-sol">
+                <div class="formula-box green">
+                    $$\mathcal{A} = \frac{32}{3} \approx 10{,}67 \text{ u.a.}$$
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 6 ============ -->
+    <div class="exercise-container" id="eg6">
+        <h3>Esercizio Guidato 6 — Area tra due curve</h3>
+        <div class="exercise-text">
+            Calcolare l'area della regione compresa tra $f(x) = x+2$ e $g(x) = x^2$.
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg6-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg6-hint">
+            Trova i punti di intersezione ponendo $f(x) = g(x)$ e poi verifica quale funzione sta sopra l'altra.
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg6-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg6-s1">
+                <div class="step-label">Passo 1: Intersezioni</div>
+                <p>$x + 2 = x^2 \Rightarrow x^2 - x - 2 = 0$</p>
+                <p>$\Delta = 1 + 8 = 9 \Rightarrow x = \dfrac{1 \pm 3}{2}$</p>
+                <p>$x_1 = -1, \quad x_2 = 2$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg6-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg6-s2">
+                <div class="step-label">Passo 2: Chi sta sopra?</div>
+                <p>Per $x = 0$: $f(0) = 2$, $g(0) = 0$. Quindi $f(x) \geq g(x)$ per $x \in [-1, 2]$.</p>
+                <p>La retta è sopra la parabola.</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg6-s3')">Mostra Passo 3</button>
+            <div class="hidden-content step-content" id="eg6-s3">
+                <div class="step-label">Passo 3: Calcolo</div>
+                <p>$\mathcal{A} = \displaystyle\int_{-1}^{2}\bigl[(x+2)-x^2\bigr]\,dx = \int_{-1}^{2}(x+2-x^2)\,dx$</p>
+                <p>$= \left[\dfrac{x^2}{2}+2x-\dfrac{x^3}{3}\right]_{-1}^{2}$</p>
+                <p>Per $x=2$: $\dfrac{4}{2}+4-\dfrac{8}{3} = 2+4-\dfrac{8}{3} = 6-\dfrac{8}{3} = \dfrac{10}{3}$</p>
+                <p>Per $x=-1$: $\dfrac{1}{2}-2+\dfrac{1}{3} = -\dfrac{7}{6}$</p>
+                <p>$\mathcal{A} = \dfrac{10}{3}-\left(-\dfrac{7}{6}\right) = \dfrac{10}{3}+\dfrac{7}{6} = \dfrac{20}{6}+\dfrac{7}{6} = \dfrac{27}{6} = \dfrac{9}{2}$</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg6-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg6-sol">
+                <div class="formula-box green">
+                    $$\mathcal{A} = \frac{9}{2} = 4{,}5 \text{ u.a.}$$
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 7 ============ -->
+    <div class="exercise-container" id="eg7">
+        <h3>Esercizio Guidato 7 — Volume di rotazione</h3>
+        <div class="exercise-text">
+            Calcolare il volume del solido generato dalla rotazione attorno all'asse $x$ del grafico di $f(x) = \sqrt{x}$ per $x \in [0, 4]$.
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg7-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg7-hint">
+            Applica la formula dei dischi: $V = \pi \int_a^b [f(x)]^2\,dx$.
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg7-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg7-s1">
+                <div class="step-label">Passo 1: Impostazione</div>
+                <p>$V = \pi \displaystyle\int_0^4 (\sqrt{x})^2\, dx = \pi \int_0^4 x\, dx$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg7-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg7-s2">
+                <div class="step-label">Passo 2: Calcolo</div>
+                <p>$V = \pi \left[\dfrac{x^2}{2}\right]_0^4 = \pi\left(\dfrac{16}{2} - 0\right) = 8\pi$</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg7-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg7-sol">
+                <div class="formula-box green">
+                    $$V = 8\pi \approx 25{,}13 \text{ u.v.}$$
+                </div>
+                <p>Nota: il solido generato è un <strong>paraboloide</strong> di rotazione.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ESERCIZIO GUIDATO 8 ============ -->
+    <div class="exercise-container" id="eg8">
+        <h3>Esercizio Guidato 8 — Valore medio</h3>
+        <div class="exercise-text">
+            Calcolare il valore medio della funzione $f(x) = 3x^2 + 1$ nell'intervallo $[0, 2]$.
+        </div>
+
+        <button class="hint-btn" onclick="toggleContent('eg8-hint')">💡 Suggerimento</button>
+        <div class="hidden-content hint-content" id="eg8-hint">
+            Applica la formula $\bar{f} = \dfrac{1}{b-a}\int_a^b f(x)\,dx$.
+        </div>
+
+        <div class="steps">
+            <button class="step-reveal-btn" onclick="toggleContent('eg8-s1')">Mostra Passo 1</button>
+            <div class="hidden-content step-content" id="eg8-s1">
+                <div class="step-label">Passo 1: Impostazione</div>
+                <p>$\bar{f} = \dfrac{1}{2-0}\displaystyle\int_0^2 (3x^2+1)\,dx = \frac{1}{2}\int_0^2 (3x^2+1)\,dx$</p>
+            </div>
+
+            <button class="step-reveal-btn" onclick="toggleContent('eg8-s2')">Mostra Passo 2</button>
+            <div class="hidden-content step-content" id="eg8-s2">
+                <div class="step-label">Passo 2: Calcolo dell'integrale</div>
+                <p>$\displaystyle\int_0^2 (3x^2+1)\,dx = \left[x^3 + x\right]_0^2 = (8+2)-(0) = 10$</p>
+            </div>
+
+            <button class="solution-btn" onclick="toggleContent('eg8-sol')">✅ Soluzione Finale</button>
+            <div class="hidden-content solution-content" id="eg8-sol">
+                <div class="formula-box green">
+                    $$\bar{f} = \frac{1}{2}\cdot 10 = 5$$
+                </div>
+                <p>Il valore medio della funzione nell'intervallo $[0,2]$ è $5$.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ================================================================== -->
+<!--              SCHEDA 5: ESERCIZI COMPLETI (CON SOLUZIONI)           -->
+<!-- ================================================================== -->
+<section class="tab-content" id="esercizi-completi">
+
+    <div class="card">
+        <h2>✏️ Esercizi Completi con Soluzione</h2>
+        <p>Prova a svolgere ogni esercizio autonomamente, poi confronta con la soluzione. Clicca su "Mostra soluzione" per verificare.</p>
+    </div>
+
+    <!-- ES. COMPLETO 1 -->
+    <div class="exercise-container" id="ec1">
+        <h3>Esercizio 1 — Integrale indefinito immediato</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int (3x^4 - 2x^2 + 5x - 7)\, dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec1-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec1-sol">
+            <p>Applichiamo la linearità e la formula $\int x^n dx = \frac{x^{n+1}}{n+1}+C$:</p>
+            <p>$= 3\cdot\dfrac{x^5}{5} - 2\cdot\dfrac{x^3}{3} + 5\cdot\dfrac{x^2}{2} - 7x + C$</p>
+            <div class="formula-box green">
+                $$= \frac{3x^5}{5} - \frac{2x^3}{3} + \frac{5x^2}{2} - 7x + C$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 2 -->
+    <div class="exercise-container" id="ec2">
+        <h3>Esercizio 2 — Integrale composto</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \frac{6x^2}{x^3 + 5}\, dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec2-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec2-sol">
+            <p>Notiamo che la derivata di $x^3+5$ è $3x^2$. Il numeratore è $6x^2 = 2\cdot 3x^2$.</p>
+            <p>$= 2\displaystyle\int\frac{3x^2}{x^3+5}\,dx = 2\ln|x^3+5| + C$</p>
+            <div class="formula-box green">
+                $$= 2\ln|x^3 + 5| + C$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 3 -->
+    <div class="exercise-container" id="ec3">
+        <h3>Esercizio 3 — Integrale per parti</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int x^2 e^x\, dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec3-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec3-sol">
+            <p>Per parti (LIATE: $u = x^2$, $dv = e^x dx$):</p>
+            <p><strong>Prima applicazione:</strong> $u=x^2$, $du=2x\,dx$, $v=e^x$</p>
+            <p>$= x^2 e^x - \int 2xe^x\,dx$</p>
+            <p><strong>Seconda applicazione:</strong> su $\int 2xe^x dx$: $u=2x$, $du=2\,dx$, $v=e^x$</p>
+            <p>$\int 2xe^x dx = 2xe^x - \int 2e^x dx = 2xe^x - 2e^x$</p>
+            <p>Combinando:</p>
+            <div class="formula-box green">
+                $$\int x^2 e^x\, dx = x^2 e^x - 2xe^x + 2e^x + C = e^x(x^2 - 2x + 2) + C$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 4 -->
+    <div class="exercise-container" id="ec4">
+        <h3>Esercizio 4 — Integrale con logaritmo</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \ln x\, dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec4-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec4-sol">
+            <p>Per parti: $u = \ln x$, $dv = dx$.</p>
+            <p>$du = \dfrac{1}{x}\,dx$, $v = x$.</p>
+            <p>$\int \ln x\, dx = x\ln x - \int x\cdot\frac{1}{x}\,dx = x\ln x - \int 1\,dx$</p>
+            <div class="formula-box green">
+                $$\int \ln x\, dx = x\ln x - x + C = x(\ln x - 1) + C$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 5 -->
+    <div class="exercise-container" id="ec5">
+        <h3>Esercizio 5 — Fratti semplici</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \frac{5x+1}{x^2+x-2}\, dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec5-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec5-sol">
+            <p><strong>Passo 1:</strong> Fattorizziamo: $x^2+x-2 = (x+2)(x-1)$</p>
+            <p><strong>Passo 2:</strong> $\dfrac{5x+1}{(x+2)(x-1)} = \dfrac{A}{x+2} + \dfrac{B}{x-1}$</p>
+            <p>$5x+1 = A(x-1)+B(x+2)$</p>
+            <p>Per $x=1$: $6 = 3B \Rightarrow B=2$</p>
+            <p>Per $x=-2$: $-9 = -3A \Rightarrow A=3$</p>
+            <p><strong>Passo 3:</strong></p>
+            <p>$= 3\int\frac{dx}{x+2} + 2\int\frac{dx}{x-1}$</p>
+            <div class="formula-box green">
+                $$= 3\ln|x+2| + 2\ln|x-1| + C$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 6 -->
+    <div class="exercise-container" id="ec6">
+        <h3>Esercizio 6 — Integrale definito</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int_0^{\pi} \sin x\, dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec6-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec6-sol">
+            <p>$\displaystyle\int_0^{\pi}\sin x\,dx = [-\cos x]_0^{\pi} = (-\cos\pi)-(-\cos 0) = -(-1)-(-1) = 1+1$</p>
+            <div class="formula-box green">
+                $$= 2$$
+            </div>
+            <p>Questa è l'area della "gobba" del seno nel primo semiperiodo.</p>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 7 -->
+    <div class="exercise-container" id="ec7">
+        <h3>Esercizio 7 — Area tra una curva e l'asse $x$</h3>
+        <div class="exercise-text">
+            Calcolare l'area della regione compresa tra $f(x) = x^3 - x$ e l'asse $x$ nell'intervallo $[-1, 1]$.
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec7-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec7-sol">
+            <p><strong>Zeri:</strong> $x^3-x = x(x^2-1)=x(x-1)(x+1)=0$ → $x = -1, 0, 1$</p>
+            <p><strong>Segno:</strong></p>
+            <ul>
+                <li>$x \in (-1, 0)$: $f(x) > 0$ (es. $f(-0.5) = -0.125+0.5 = 0.375 > 0$)</li>
+                <li>$x \in (0, 1)$: $f(x) < 0$ (es. $f(0.5) = 0.125-0.5 = -0.375 < 0$)</li>
+            </ul>
+            <p><strong>Area:</strong></p>
+            <p>$\mathcal{A} = \int_{-1}^{0}(x^3-x)\,dx - \int_{0}^{1}(x^3-x)\,dx$</p>
+            <p>$\int(x^3-x)\,dx = \frac{x^4}{4}-\frac{x^2}{2}$</p>
+            <p>$\int_{-1}^{0} = \left(0\right)-\left(\frac{1}{4}-\frac{1}{2}\right) = 0-\left(-\frac{1}{4}\right) = \frac{1}{4}$</p>
+            <p>$\int_{0}^{1} = \left(\frac{1}{4}-\frac{1}{2}\right)-(0) = -\frac{1}{4}$</p>
+            <p>$\mathcal{A} = \frac{1}{4}-\left(-\frac{1}{4}\right) = \frac{1}{4}+\frac{1}{4}$</p>
+            <div class="formula-box green">
+                $$\mathcal{A} = \frac{1}{2} \text{ u.a.}$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 8 -->
+    <div class="exercise-container" id="ec8">
+        <h3>Esercizio 8 — Volume di rotazione</h3>
+        <div class="exercise-text">
+            Calcolare il volume del solido generato dalla rotazione attorno all'asse $x$ del grafico di $f(x) = x^2$ per $x \in [0, 2]$.
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec8-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec8-sol">
+            <p>$V = \pi\displaystyle\int_0^2 (x^2)^2\,dx = \pi\int_0^2 x^4\,dx = \pi\left[\frac{x^5}{5}\right]_0^2 = \pi\cdot\frac{32}{5}$</p>
+            <div class="formula-box green">
+                $$V = \frac{32\pi}{5} \approx 20{,}11 \text{ u.v.}$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 9 -->
+    <div class="exercise-container" id="ec9">
+        <h3>Esercizio 9 — Volume tra due curve</h3>
+        <div class="exercise-text">
+            Calcolare il volume del solido ottenuto ruotando attorno all'asse $x$ la regione compresa tra $f(x)=2$ e $g(x)=x$ per $x \in [0, 2]$.
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec9-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec9-sol">
+            <p>Poiché $f(x) = 2 \geq g(x) = x$ in $[0,2]$ (con uguaglianza in $x=2$):</p>
+            <p>$V = \pi\displaystyle\int_0^2\left[2^2 - x^2\right]\,dx = \pi\int_0^2(4-x^2)\,dx$</p>
+            <p>$= \pi\left[4x-\frac{x^3}{3}\right]_0^2 = \pi\left(8-\frac{8}{3}\right) = \pi\cdot\frac{16}{3}$</p>
+            <div class="formula-box green">
+                $$V = \frac{16\pi}{3} \approx 16{,}76 \text{ u.v.}$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 10 -->
+    <div class="exercise-container" id="ec10">
+        <h3>Esercizio 10 — Valore medio</h3>
+        <div class="exercise-text">
+            Calcolare il valore medio di $f(x) = \sin x$ nell'intervallo $[0, \pi]$.
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec10-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec10-sol">
+            <p>$\bar{f} = \dfrac{1}{\pi - 0}\displaystyle\int_0^{\pi}\sin x\,dx = \frac{1}{\pi}[-\cos x]_0^{\pi}$</p>
+            <p>$= \dfrac{1}{\pi}\bigl[(-\cos\pi)-(-\cos 0)\bigr] = \dfrac{1}{\pi}(1+1)$</p>
+            <div class="formula-box green">
+                $$\bar{f} = \frac{2}{\pi} \approx 0{,}637$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 11 -->
+    <div class="exercise-container" id="ec11">
+        <h3>Esercizio 11 — Integrale definito per parti</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int_0^1 x\,e^x\,dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec11-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec11-sol">
+            <p>Per parti: $u=x$, $dv=e^x dx$ → $du=dx$, $v=e^x$.</p>
+            <p>$\int_0^1 xe^x dx = [xe^x]_0^1 - \int_0^1 e^x dx = (1\cdot e^1 - 0) - [e^x]_0^1$</p>
+            <p>$= e - (e - 1) = e - e + 1$</p>
+            <div class="formula-box green">
+                $$= 1$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 12 -->
+    <div class="exercise-container" id="ec12">
+        <h3>Esercizio 12 — Integrale composto con esponenziale</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int e^{3x}\,dx$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec12-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec12-sol">
+            <p>Poniamo $f(x)=3x$, $f'(x)=3$. "Manca" il fattore $3$ a numeratore:</p>
+            <p>$\int e^{3x}dx = \frac{1}{3}\int e^{3x}\cdot 3\,dx = \frac{1}{3}e^{3x}+C$</p>
+            <div class="formula-box green">
+                $$\int e^{3x}\,dx = \frac{e^{3x}}{3} + C$$
+            </div>
+            <p><strong>In generale:</strong> $\int e^{ax+b}dx = \dfrac{e^{ax+b}}{a}+C$</p>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 13 -->
+    <div class="exercise-container" id="ec13">
+        <h3>Esercizio 13 — Area tra parabola e retta</h3>
+        <div class="exercise-text">
+            Calcolare l'area della regione compresa tra $y = 4 - x^2$ e $y = x + 2$.
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec13-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec13-sol">
+            <p><strong>Intersezioni:</strong> $4-x^2 = x+2$ → $x^2+x-2=0$ → $(x+2)(x-1)=0$ → $x=-2, x=1$.</p>
+            <p><strong>Chi sta sopra?</strong> Per $x=0$: parabola $=4$, retta $=2$. La parabola sta sopra.</p>
+            <p>$\mathcal{A} = \int_{-2}^{1}[(4-x^2)-(x+2)]\,dx = \int_{-2}^{1}(2-x-x^2)\,dx$</p>
+            <p>$= \left[2x-\frac{x^2}{2}-\frac{x^3}{3}\right]_{-2}^{1}$</p>
+            <p>Per $x=1$: $2-\frac{1}{2}-\frac{1}{3} = \frac{12-3-2}{6}=\frac{7}{6}$</p>
+            <p>Per $x=-2$: $-4-2+\frac{8}{3} = -6+\frac{8}{3}=\frac{-18+8}{3}=-\frac{10}{3}$</p>
+            <p>$\mathcal{A}= \frac{7}{6}-\left(-\frac{10}{3}\right)=\frac{7}{6}+\frac{20}{6}$</p>
+            <div class="formula-box green">
+                $$\mathcal{A} = \frac{27}{6} = \frac{9}{2} = 4{,}5 \text{ u.a.}$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 14 -->
+    <div class="exercise-container" id="ec14">
+        <h3>Esercizio 14 — Integrale con potenze negative</h3>
+        <div class="exercise-text">
+            Calcolare: $\displaystyle\int \left(\frac{1}{x^2} + \frac{1}{\sqrt{x}}\right)\,dx$ con $x > 0$
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec14-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec14-sol">
+            <p>Riscriviamo: $\int (x^{-2} + x^{-1/2})\,dx$</p>
+            <p>$= \dfrac{x^{-1}}{-1} + \dfrac{x^{1/2}}{1/2} + C = -\dfrac{1}{x} + 2\sqrt{x} + C$</p>
+            <div class="formula-box green">
+                $$= -\frac{1}{x} + 2\sqrt{x} + C$$
+            </div>
+        </div>
+    </div>
+
+    <!-- ES. COMPLETO 15 -->
+    <div class="exercise-container" id="ec15">
+        <h3>Esercizio 15 — Volume e valore medio combinati</h3>
+        <div class="exercise-text">
+            Data $f(x)= e^x$ nell'intervallo $[0, 1]$:<br>
+            a) Calcolare l'area sotto la curva.<br>
+            b) Calcolare il valore medio.<br>
+            c) Calcolare il volume del solido di rotazione attorno all'asse $x$.
+        </div>
+        <button class="solution-btn" onclick="toggleContent('ec15-sol')">📖 Mostra Soluzione</button>
+        <div class="hidden-content solution-content" id="ec15-sol">
+            <p><strong>a) Area:</strong></p>
+            <p>$\mathcal{A} = \int_0^1 e^x dx = [e^x]_0^1 = e - 1 \approx 1{,}718$</p>
+
+            <p><strong>b) Valore medio:</strong></p>
+            <p>$\bar{f} = \dfrac{1}{1-0}(e-1) = e - 1 \approx 1{,}718$</p>
+
+            <p><strong>c) Volume:</strong></p>
+            <p>$V = \pi\int_0^1(e^x)^2 dx = \pi\int_0^1 e^{2x}dx = \pi\left[\frac{e^{2x}}{2}\right]_0^1 = \frac{\pi}{2}(e^2-1)$</p>
+            <div class="formula-box green">
+                $$\text{a) } \mathcal{A}=e-1 \qquad \text{b) } \bar{f}=e-1 \qquad \text{c) } V=\frac{\pi(e^2-1)}{2} \approx 10{,}04$$
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- ================================================================== -->
+<!--          SCHEDA 6: FLASHCARD INTEGRALI INDEFINITI                  -->
+<!-- ================================================================== -->
+<section class="tab-content" id="flash-indef">
+
+    <div class="card">
+        <h2>🃏 Flashcard — Integrali Indefiniti</h2>
+        <p>Clicca su ogni carta per girare e vedere la risposta. Utili per ripassare rapidamente le formule!</p>
+    </div>
+
+    <div class="flashcard-grid">
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int x^n\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\frac{x^{n+1}}{n+1}+C \quad (n \neq -1)$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \frac{1}{x}\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\ln|x|+C$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int e^x\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$e^x+C$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \sin x\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$-\cos x+C$$<p style="font-size:0.8rem; margin-top:0.5rem;">⚠️ Non dimenticare il segno meno!</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \cos x\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\sin x+C$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \frac{1}{1+x^2}\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\arctan x + C$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \frac{1}{\sqrt{1-x^2}}\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\arcsin x + C$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \frac{f'(x)}{f(x)}\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\ln|f(x)| + C$$<p style="font-size:0.8rem; margin-top:0.3rem;">Integrale composto fondamentale!</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Formula dell'integrazione per parti?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\int u\,dv = uv - \int v\,du$$<p style="font-size:0.8rem;">Ricorda: LIATE per scegliere $u$</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \ln x\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$x\ln x - x + C$$<p style="font-size:0.8rem;">Si risolve per parti: $u=\ln x$, $dv=dx$</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int e^{ax}\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\frac{e^{ax}}{a}+C$$<p style="font-size:0.8rem;">Dividi per il coefficiente di $x$</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int \frac{1}{\cos^2 x}\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\tan x + C$$<p style="font-size:0.8rem;">Perché $(\tan x)' = \frac{1}{\cos^2 x}$</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!--          SCHEDA 7: FLASHCARD INTEGRALI DEFINITI                    -->
+<!-- ================================================================== -->
+<section class="tab-content" id="flash-def">
+
+    <div class="card">
+        <h2>🃏 Flashcard — Integrali Definiti, Aree, Volumi, Valore Medio</h2>
+        <p>Clicca su ogni carta per rivelare la risposta!</p>
+    </div>
+
+    <div class="flashcard-grid">
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Come si calcola l'integrale definito $\int_a^b f(x)\,dx$ con il teorema fondamentale?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\int_a^b f(x)\,dx = F(b) - F(a)$$<p style="font-size:0.8rem;">dove $F$ è una primitiva di $f$</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Quanto vale $\int_a^a f(x)\,dx$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$= 0$$<p style="font-size:0.8rem;">Estremi coincidenti → area nulla</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Se $f(x) \leq 0$ in $[a,b]$, come si calcola l'area tra la curva e l'asse $x$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\mathcal{A} = -\int_a^b f(x)\,dx$$<p style="font-size:0.8rem;">oppure $\int_a^b|f(x)|dx$<br>L'area è sempre positiva!</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Area tra due curve $f(x) \geq g(x)$ in $[a,b]$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\mathcal{A}=\int_a^b[f(x)-g(x)]\,dx$$<p style="font-size:0.8rem;">Funzione sopra meno funzione sotto</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Volume di rotazione attorno all'asse $x$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$V = \pi\int_a^b [f(x)]^2\,dx$$<p style="font-size:0.8rem;">Metodo dei dischi</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Volume di rotazione tra due curve $f(x) \geq g(x) \geq 0$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$V=\pi\int_a^b\!\left\{[f(x)]^2-[g(x)]^2\right\}dx$$<p style="font-size:0.8rem;">Metodo dei dischi cavi (rondelle)</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Formula del valore medio di $f$ su $[a,b]$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\bar{f} = \frac{1}{b-a}\int_a^b f(x)\,dx$$<p style="font-size:0.8rem;">Altezza del rettangolo equivalente</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Se scambi gli estremi di integrazione, cosa succede?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx$$<p style="font-size:0.8rem;">Cambia il segno!</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">$\displaystyle\int_0^{\pi}\sin x\,dx = \;?$</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$= [-\cos x]_0^{\pi} = 1+1 = 2$$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Se $f(x)$ cambia segno in $[a,b]$, come calcoli l'area totale?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\mathcal{A}=\int_a^b|f(x)|\,dx$$<p style="font-size:0.8rem;">Trova gli zeri, dividi in sottointervalli, integra a pezzi cambiando segno dove $f<0$</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Che relazione c'è tra funzione integrale e derivata?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text">$$\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$$<p style="font-size:0.8rem;">Teorema fondamentale del calcolo</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-label">Domanda</div>
+                    <div class="flashcard-text">Nell'integrale definito serve la costante $C$?</div>
+                    <div class="flashcard-hint">Clicca per girare</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-label">Risposta</div>
+                    <div class="flashcard-text"><strong>NO!</strong><p style="font-size:0.85rem; margin-top:0.3rem;">$F(b)+C-(F(a)+C)=F(b)-F(a)$<br>La costante si cancella sempre</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!--                         JAVASCRIPT                                 -->
+<!-- ================================================================== -->
+<script>
+    // ===== TAB NAVIGATION =====
+    function showTab(tabId) {
+        // Nascondi tutti i contenuti
+        document.querySelectorAll('.tab-content').forEach(tc => {
+            tc.classList.remove('active');
+        });
+        // Disattiva tutti i bottoni
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        // Mostra il contenuto selezionato
+        document.getElementById(tabId).classList.add('active');
+        // Attiva il bottone corrispondente
+        const buttons = document.querySelectorAll('.tab-btn');
+        const tabIds = ['teoria-indef', 'teoria-def', 'schemi', 'esercizi-guidati', 'esercizi-completi', 'flash-indef', 'flash-def'];
+        const idx = tabIds.indexOf(tabId);
+        if (idx >= 0 && buttons[idx]) {
+            buttons[idx].classList.add('active');
+        }
+        // Scrolla in alto
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Ritipografa MathJax nel tab appena mostrato
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([document.getElementById(tabId)]).catch(function (err) {
+                console.log('MathJax typeset error:', err);
+            });
+        }
+    }
+
+    // ===== TOGGLE HIDDEN CONTENT =====
+    function toggleContent(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.toggle('revealed');
+            // Ritipografa MathJax nel contenuto rivelato
+            if (el.classList.contains('revealed') && window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([el]).catch(function (err) {
+                    console.log('MathJax typeset error:', err);
+                });
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
